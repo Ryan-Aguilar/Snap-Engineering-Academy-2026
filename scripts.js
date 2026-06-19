@@ -254,6 +254,7 @@ function showCards() {
   }
 }
 
+
 // card contents for each card on the web page are done here where we structure
 // each card as a block. thats the shape.
 // next is the wrestler name
@@ -424,3 +425,35 @@ function highlightSelectedCard() {
     }
   });
 }
+
+
+// const searchInput = document.querySelector("#search");
+
+document.getElementById("search").addEventListener("input", searchCards);
+search = 5
+function searchCards(){
+  const searchInput = document.getElementById("search");
+  console.log(searchInput);
+  const searchInputValueLower = searchInput.value.toLowerCase();
+  const cardContainer = document.getElementById("card-container");
+  cardContainer.innerHTML = "";
+  const templateCard = document.querySelector(".card");
+  if(searchInputValueLower === "")  {
+    showCards();
+    return;
+  }
+    for(let i = 0; i < wrestlers.length; i++)
+    {
+      let wrestler = wrestlers[i]; 
+      if(!wrestler.name.toLowerCase().includes(searchInputValueLower))
+      {
+        const nextCard = templateCard.cloneNode(true);
+        cardContainer.appendChild(nextCard);
+        editCardContent(nextCard, wrestler);
+      }
+
+    }
+
+}
+
+
